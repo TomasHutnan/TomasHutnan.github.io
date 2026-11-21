@@ -29,6 +29,24 @@ export const homelabIntro =
 
 export const services: Service[] = [
 	{
+		id: "deckpress",
+		name: "DeckPress",
+		role: "Card game studio",
+		description:
+			"My own studio for designing tabletop card games: cards come from a spreadsheet, and the decks and rulebooks export as print-ready PDFs. It's open source, but my instance is only for me, behind basic auth.",
+		access: "public",
+		subdomain: "deckpress",
+	},
+	{
+		id: "fakt",
+		name: "Fakt?",
+		role: "Party quiz game",
+		description:
+			"My free Slovak quiz game for groups of friends. The server serves the app and runs the rooms where everyone plays on their own phone, with a TV as the big screen.",
+		access: "public",
+		subdomain: "fakt",
+	},
+	{
 		id: "forgejo",
 		name: "Forgejo",
 		role: "Git hosting",
