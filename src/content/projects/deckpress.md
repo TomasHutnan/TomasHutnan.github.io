@@ -23,7 +23,7 @@ gallery:
     - image: ../../assets/projects/deckpress/docs.webp
       alt: The Rules & Docs studio, with Markdown on the left and a three-column printable rulebook on the right that embeds live card thumbnails.
 
-role: Full-Stack Developer
+role: Full-Stack Engineer
 shortRoleDescription: Designed and built a card game design studio, from the template engine to the PDF press.
 contribution: Built it alone, from the card data model, template runtime and seeded randomization to the React studio, the rulebook directives, the Chromium PDF export with duplex imposition, per-project Git versioning and the container setup.
 ---

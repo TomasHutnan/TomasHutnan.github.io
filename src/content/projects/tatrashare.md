@@ -19,7 +19,7 @@ featured: false
 repo: https://github.com/dejvokep/hk2026-app
 cover: ../../assets/projects/tatrashare/cover.webp
 
-role: Technical Advisor
+role: Advisor
 shortRoleDescription: Guided technical decisions for an AI-powered shared finance platform.
 contribution: My main project at this hackathon was Tearz, but I discussed features and architectural decisions with the team extensively.
 

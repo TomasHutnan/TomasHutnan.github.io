@@ -27,7 +27,7 @@ gallery:
     - image: ../../assets/projects/interax/3.webp
       alt: Mobile views of a patient form with voice input and a saved form with a temporary access PIN.
 
-role: Data Engineer
+role: Backend Engineer
 shortRoleDescription: Architected clinical data integration, FHIR infrastructure, and vector search for DDI screening.
 contribution: Harmonized clinical datasets (SÚKL, DDInter, CPIC), built the initial extraction and transformation logic in Jupyter prototypes, structured the drug-drug interaction database, deployed HL7 FHIR infrastructure on Azure, and implemented InterSystems IRIS Vector Search for RAG over clinical guidelines.
 

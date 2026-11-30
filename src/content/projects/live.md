@@ -25,7 +25,7 @@ gallery:
     - image: ../../assets/projects/live/join.webp
       alt: The projected join screen, a large QR code beside "Pripojte sa a pýtajte sa" and the short link live.hutnan.dev/ib111.
 
-role: Full-Stack Developer
+role: Full-Stack Engineer
 shortRoleDescription: Designed and built a realtime presenting service, from the WebSocket protocol to the container it ships in.
 contribution: Built it alone, from the WebSocket protocol, outbox and SQLite storage to the presenter controls, the viewer, the offline export and the hardened container image, with unit and end-to-end tests throughout.
 ---

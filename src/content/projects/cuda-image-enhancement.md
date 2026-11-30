@@ -14,7 +14,7 @@ type: university
 startedAt: 2026-03-01
 completedAt: 2026-05-19
 featured: true
-featuredOrder: 2
+featuredOrder: 3
 
 repo: https://github.com/TomasHutnan/cuda-image-enhacement
 

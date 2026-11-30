@@ -21,8 +21,7 @@ completedAt: 2024-04-07
 awards:
     - tatrabanka-hackkosice-2024
     - mlh-auth0-hackkosice-2024
-featured: true
-featuredOrder: 4
+featured: false
 
 repo: https://github.com/dejvokep/hk2024-app
 

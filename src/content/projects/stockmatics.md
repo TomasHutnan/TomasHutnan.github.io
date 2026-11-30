@@ -21,7 +21,7 @@ completedAt: 2025-03-01
 awards:
     - newsmatics-hackathon-2025-winner
 featured: true
-featuredOrder: 3
+featuredOrder: 4
 
 repo: https://github.com/newsmatics-hackathon-2025/team-ae2025-02-28
 demo: https://www.youtube.com/watch?v=mfA4vSHSiD0
@@ -45,4 +45,4 @@ StockMatics was developed during the Newsmatics Hackathon 2025 as a platform for
 
 Sentiment analysis was implemented using NLTK, while transformer-based embeddings measured consensus between news providers on the same topic. Large language models generated concise summaries of market developments. The platform also tracks political coverage and bias by analyzing the origin and timing of news articles.
 
-The backend was built with Python and FastAPI, with a PostgreSQL database hosted on Neon. The frontend was built with Next.js and TypeScript. It won the Newsmatics Hackathon 2025.
+The backend was built with Python and FastAPI, with a PostgreSQL database hosted on Neon. The frontend was built with Next.js and TypeScript.

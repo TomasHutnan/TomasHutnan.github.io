@@ -24,7 +24,7 @@ gallery:
     - image: ../../assets/projects/fakt/designs.webp
       alt: The home screen, an order card asking to sort Tatra peaks by height, and the end of a game with the winner and a 👍 / 😐 / 👎 rating for every card, each in a different design.
 
-role: Game Designer & Developer
+role: Game Developer
 shortRoleDescription: Designed and built a party quiz game, from the rules and the question packs to the realtime rooms.
 contribution: Built it alone, from the game rules and the seeded engine to the Preact screens, four switchable designs, the WebSocket room server, the question pack format with its validator, and the Playwright play tests and container image.
 ---

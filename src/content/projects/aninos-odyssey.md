@@ -19,7 +19,7 @@ demo: https://youtu.be/HhdKHjrPklo
 
 cover: ../../assets/projects/aninos-odyssey/cover.webp
 
-role: Gameplay Engineer
+role: Game Developer
 shortRoleDescription: Built core gameplay systems and integrated features into a cohesive game experience.
 contribution: Implemented core gameplay systems in Unity, including UI, menus, dialogs, tutorials, inventory, shop mechanics, and scene management, working closely with the game designer to integrate features into a cohesive player experience.
 

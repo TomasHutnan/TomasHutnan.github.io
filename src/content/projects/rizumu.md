@@ -19,7 +19,7 @@ demo: https://www.youtube.com/watch?v=dF_jtC54lSQ
 
 cover: ../../assets/projects/rizumu/cover.webp
 
-role: UI Engineer
+role: Game Developer
 shortRoleDescription: Developed responsive UI systems and rhythm-driven animations for interactive gameplay.
 contribution: Developed UI systems including menus, dialogs, settings, and level selection, implemented rhythm-synchronized animations such as the pulsing main menu, and worked on debugging and stabilizing gameplay systems, particularly within UI and level editor components.
 
