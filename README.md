@@ -69,6 +69,26 @@ gallery:
 
 Any aspect ratio works, because media is letterboxed rather than cropped.
 
+### Downloads and credits
+
+`downloads` adds a download link next to the project links, on the project page only. Files go in `public/media/` as `.zip`, and a missing file fails the build. Put the license and the credits for any third-party work inside the zip.
+
+`credits` lists third-party work the project uses in a Credits section, with the title, author, source and license that CC BY asks for:
+
+```yaml
+downloads:
+    - label: Blender File
+      file: /media/projects/my-project/my-project.zip
+      description: Blender file with credits, CC BY 4.0 # tooltip
+credits:
+    - work: Asset Title
+      author: Author Name
+      url: https://example.com/asset
+      license: CC BY 4.0
+      licenseUrl: https://creativecommons.org/licenses/by/4.0/
+      note: How it was used or changed. # optional
+```
+
 ## Deploy
 
 Pushing to `main` runs the CI checks and then deploys to GitHub Pages.
