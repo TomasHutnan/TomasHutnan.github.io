@@ -4,6 +4,5 @@ shortTitle: "Honorable mention, UPJŠ"
 event: Hack Košice 2026
 issuer: Pavol Jozef Šafárik University
 date: 2026-04-19
+field: "9 projects, 33 participants"
 ---
-
-Honorable mention at Hack Košice 2026 for Tearz, our tear ferning analysis project. Faculty members later reached out about potential collaboration.

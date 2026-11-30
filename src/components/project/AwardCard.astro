@@ -11,7 +11,7 @@ const MAX_ZOOM_WIDTH = 2000;
 const THUMBNAIL_WIDTH = 240;
 
 const { award } = Astro.props;
-const { title, event, issuer, date, cover } = award.data;
+const { title, event, field, issuer, date, cover } = award.data;
 
 const zoomImage =
 	cover &&
@@ -40,7 +40,7 @@ const zoomImage =
 	)}
 	<div class="award-copy">
 		<strong>{title}</strong>
-		<span>{event}</span>
+		<span>{field ? `${event} · ${field}` : event}</span>
 		<span>
 			{issuer} • {formatMonthYear(date)}
 		</span>

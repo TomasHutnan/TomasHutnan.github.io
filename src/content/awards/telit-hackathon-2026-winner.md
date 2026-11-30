@@ -4,6 +4,5 @@ shortTitle: "1st place, TelIT 2026"
 event: TelIT Hackathon 2026
 issuer: Deutsche Telekom IT Solutions Slovakia
 date: 2026-11-29
+field: "69 projects, 273 participants"
 ---
-
-Overall winner of TelIT Hackathon 2026 with aicek, out of 69 projects by 273 participants.

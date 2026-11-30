@@ -77,6 +77,8 @@ const awards = defineCollection({
 			event: z.string(),
 			issuer: z.string(),
 			date: z.coerce.date(),
+			// The size of the field the award was won against, e.g. "10 teams, 33 participants".
+			field: z.string().optional(),
 			cover: image().optional(),
 		}),
 });
