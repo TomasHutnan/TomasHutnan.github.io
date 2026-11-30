@@ -45,12 +45,15 @@ export const TAG_LABELS = {
 	"augmented-reality": "Augmented Reality",
 	simulation: "Simulation",
 	"game-development": "Game Development",
+	education: "Education",
 
 	// Systems and hardware
 	backend: "Backend",
 	"system-design": "System Design",
 	"ui-development": "UI Development",
 	testing: "Testing",
+	"static-analysis": "Static Analysis",
+	"ci-cd": "CI/CD",
 	"performance-optimization": "Performance Optimization",
 	"gpu-programming": "GPU Programming",
 	cuda: "CUDA",
