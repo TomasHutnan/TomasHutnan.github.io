@@ -39,6 +39,7 @@ const {
 	tags,
 	collaborators = [],
 	contribution,
+	credits,
 	startedAt,
 	completedAt,
 } = project.data;
@@ -114,6 +115,34 @@ const coverTransition = getCoverTransitionName(project);
 				<section class="project-section">
 					<h2>Contribution</h2>
 					<p class="contribution">{contribution}</p>
+				</section>
+			)}
+
+			{credits.length > 0 && (
+				<section class="project-section">
+					<h2>Credits</h2>
+					<ul class="credit-list">
+						{credits.map((credit) => (
+							<li>
+								<a
+									href={credit.url}
+									target="_blank"
+									rel="noopener noreferrer"
+								>
+									{credit.work}
+								</a>{" "}
+								by {credit.author}, licensed under{" "}
+								<a
+									href={credit.licenseUrl}
+									target="_blank"
+									rel="noopener noreferrer license"
+								>
+									{credit.license}
+								</a>
+								.{credit.note && ` ${credit.note}`}
+							</li>
+						))}
+					</ul>
 				</section>
 			)}
 		</article>
@@ -219,6 +248,14 @@ const coverTransition = getCoverTransitionName(project);
 
 	.contribution {
 		line-height: 1.7;
+	}
+
+	.credit-list {
+		max-width: 72ch;
+		margin: 0;
+		padding-left: 1.2rem;
+		line-height: 1.7;
+		color: var(--text-secondary);
 	}
 
 	.award-list {

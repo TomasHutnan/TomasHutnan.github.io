@@ -5,14 +5,38 @@ import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { TAG_SLUGS } from "./data/tags";
 
-// Videos live in public/ because Astro's image pipeline can't process them, so
-// nothing else would catch a mistyped path before it became a broken player.
-const publicVideoPath = z
-	.string()
-	.regex(/^\/media\/.+\.(mp4|webm)$/)
-	.refine((path) => existsSync(`public${path}`), {
-		error: "Video file not found in public/",
-	});
+// Videos and downloads live in public/ because Astro's pipeline can't process
+// them, so nothing else would catch a mistyped path before it became a broken
+// player or link.
+const publicMediaPath = (extensions: RegExp) =>
+	z
+		.string()
+		.regex(extensions)
+		.refine((path) => existsSync(`public${path}`), {
+			error: "File not found in public/",
+		});
+
+const publicVideoPath = publicMediaPath(/^\/media\/.+\.(mp4|webm)$/);
+const publicDownloadPath = publicMediaPath(/^\/media\/.+\.zip$/);
+
+// Third-party work used in a project, in the form CC BY and similar licenses
+// ask for: title, author, source and license.
+const credit = z.object({
+	work: z.string(),
+	author: z.string(),
+	url: z.url(),
+	license: z.string(),
+	licenseUrl: z.url(),
+	// What was changed or how the work was used, when that isn't obvious.
+	note: z.string().optional(),
+});
+
+const download = z.object({
+	label: z.string(),
+	file: publicDownloadPath,
+	// Shown next to the label, e.g. "Blender file, CC BY 4.0".
+	description: z.string().optional(),
+});
 
 const galleryItem = (image: SchemaContext["image"]) =>
 	z.union([
@@ -49,6 +73,8 @@ const projects = defineCollection({
 				// A YouTube demo also becomes the first gallery slide.
 				demo: z.url().optional(),
 				paper: z.url().optional(),
+				downloads: z.array(download).default([]),
+				credits: z.array(credit).default([]),
 
 				cover: image(),
 				gallery: z.array(galleryItem(image)).default([]),

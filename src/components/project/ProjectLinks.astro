@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import DemoIcon from "../../assets/icons/demo.svg";
+import DownloadIcon from "../../assets/icons/download.svg";
 import PaperIcon from "../../assets/icons/paper.svg";
 import RepositoryIcon from "../../assets/icons/repository.svg";
 
@@ -10,16 +11,19 @@ interface Props {
 }
 
 const { project, iconOnly = false } = Astro.props;
-const { title, demo, paper, repo } = project.data;
+const { title, demo, paper, repo, downloads } = project.data;
 
 const links = [
 	{ href: demo, label: "Demo", Icon: DemoIcon },
 	{ href: paper, label: "Paper", Icon: PaperIcon },
 	{ href: repo, label: "Repository", Icon: RepositoryIcon },
 ].filter((link) => link.href);
+
+// Cards stay compact, so downloads only appear on the project page.
+const shownDownloads = iconOnly ? [] : downloads;
 ---
 
-{links.length > 0 && (
+{(links.length > 0 || shownDownloads.length > 0) && (
 	<div class:list={["project-links", { "icon-only": iconOnly }]}>
 		{links.map(({ href, label, Icon }) => (
 			<a
@@ -30,6 +34,12 @@ const links = [
 			>
 				<Icon class="link-icon" aria-hidden="true" />
 				{!iconOnly && <span>{label}</span>}
+			</a>
+		))}
+		{shownDownloads.map(({ file, label, description }) => (
+			<a href={file} download title={description}>
+				<DownloadIcon class="link-icon" aria-hidden="true" />
+				<span>{label}</span>
 			</a>
 		))}
 	</div>

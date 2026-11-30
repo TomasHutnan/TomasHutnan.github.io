@@ -45,6 +45,7 @@ export const TAG_LABELS = {
 	"augmented-reality": "Augmented Reality",
 	simulation: "Simulation",
 	"game-development": "Game Development",
+	"3d-modeling": "3D Modeling",
 	education: "Education",
 
 	// Systems and hardware
@@ -68,6 +69,7 @@ export const TAG_LABELS = {
 	dotnet: ".NET",
 	unity: "Unity",
 	godot: "Godot",
+	blender: "Blender",
 	postgresql: "PostgreSQL",
 	mongodb: "MongoDB",
 	firebase: "Firebase",
