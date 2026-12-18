@@ -1,5 +1,5 @@
 ---
-import type { Service } from "../../data/homelab";
+import { getServiceHref, type Service } from "../../data/homelab";
 
 interface Props {
 	services: Service[];
@@ -23,15 +23,18 @@ const groups = [
 			<span>HTTPS</span>
 		</span>
 
-		<div class="node node--proxy">
+		<a
+			class="node node--proxy"
+			href="https://caddyserver.com/"
+			target="_blank"
+			rel="noopener noreferrer"
+		>
 			<span class="node-title">Caddy</span>
-			<span class="node-detail">
-				TLS and routing from container labels
-			</span>
-		</div>
+			<span class="node-detail">TLS and routing from one Caddyfile</span>
+		</a>
 
 		<span class="arrow" aria-hidden="true">
-			<span>web network</span>
+			<span>own network</span>
 		</span>
 
 		<div class="network">
@@ -46,11 +49,25 @@ const groups = [
 								<li>
 									<a
 										class="service"
-										href={`#service-${service.id}`}
+										href={getServiceHref(service)}
+										aria-describedby={`tip-${service.id}`}
+										{...(service.project
+											? {}
+											: {
+													target: "_blank",
+													rel: "noopener noreferrer",
+												})}
 									>
 										{service.name}
 										<span>{service.role}</span>
 									</a>
+									<span
+										class="tooltip"
+										id={`tip-${service.id}`}
+										role="tooltip"
+									>
+										{service.description}
+									</span>
 								</li>
 							))}
 					</ul>
@@ -59,9 +76,9 @@ const groups = [
 		</div>
 	</div>
 	<figcaption>
-		Public requests reach a single Caddy proxy, which forwards each
-		subdomain to its container. The admin tools are only on my Tailscale
-		network. Select a service for details.
+		Caddy routes each subdomain to its container, asking Authelia first for
+		private apps. My own projects link to their pages, the rest to their
+		websites.
 	</figcaption>
 </figure>
 
@@ -98,6 +115,13 @@ const groups = [
 	.node--proxy {
 		border-color: var(--primary-line);
 		box-shadow: 0 0 0 4px var(--primary-tint-faint);
+		color: var(--text-main);
+		text-decoration: none;
+		transition: transform 200ms ease;
+	}
+
+	.node--proxy:hover {
+		transform: translateY(-1px);
 	}
 
 	.node-title {
@@ -211,6 +235,71 @@ const groups = [
 	.service:hover {
 		border-color: var(--primary-line);
 		transform: translateY(-1px);
+	}
+
+	.group li {
+		position: relative;
+	}
+
+	/* The description, above the service on hover or keyboard focus. */
+	.tooltip {
+		position: absolute;
+		bottom: calc(100% + 0.6rem);
+		left: 50%;
+		z-index: 10;
+		width: max-content;
+		max-width: min(16rem, 80vw);
+		padding: 0.6rem 0.75rem;
+		border: 1px solid var(--primary-line);
+		border-radius: var(--radius-sm);
+		background: var(--bg-elevated);
+		box-shadow: var(--shadow-card);
+		color: var(--text-secondary);
+		font-size: 0.8rem;
+		line-height: 1.45;
+		text-align: left;
+		pointer-events: none;
+		opacity: 0;
+		visibility: hidden;
+		transform: translate(-50%, 0.25rem);
+		transition:
+			opacity 150ms ease,
+			transform 150ms ease,
+			visibility 150ms;
+	}
+
+	.tooltip::after {
+		content: "";
+		position: absolute;
+		top: 100%;
+		left: 50%;
+		width: 0.55rem;
+		height: 0.55rem;
+		margin-top: -0.27rem;
+		border-right: 1px solid var(--primary-line);
+		border-bottom: 1px solid var(--primary-line);
+		background: var(--bg-elevated);
+		transform: translateX(-50%) rotate(45deg);
+	}
+
+	@media (hover: hover) {
+		.group li:hover > .tooltip {
+			opacity: 1;
+			visibility: visible;
+			transform: translate(-50%, 0);
+		}
+	}
+
+	.service:focus-visible + .tooltip {
+		opacity: 1;
+		visibility: visible;
+		transform: translate(-50%, 0);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.tooltip {
+			transition: none;
+		}
 	}
 
 	.group--tailscale .service {

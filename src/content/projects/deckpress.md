@@ -32,4 +32,4 @@ DeckPress is the tool I design my own tabletop card games in. Cards are rows in 
 
 Rulebooks are written in Markdown split into sections, with directives that embed live cards, rows of cards and counts taken from the data, so the rules never drift from the deck. Both cards and rulebooks export to PDF through headless Chromium on the server, with bleed, one card per page for print shops or packed sheets with crop marks, and front, back or mirrored duplex imposition.
 
-Every game lives in its own Git repository, so saving a version is a commit and any version can be restored, pulled or pushed. The app runs as a single container, with a playing card deck, rulebook and three design variants bundled as a demo. The code is open source, and I host my own instance on my VPS behind basic auth.
+Every game lives in its own Git repository, so saving a version is a commit and any version can be restored, pulled or pushed. The app runs as a single container, with a playing card deck, rulebook and three design variants bundled as a demo. The code is open source, and I host my own instance on my VPS behind my single sign-on.
