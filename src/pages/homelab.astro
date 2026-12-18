@@ -4,24 +4,10 @@ import Section from "../components/Section.astro";
 import ArchitectureDiagram from "../components/homelab/ArchitectureDiagram.astro";
 import {
 	externalServices,
-	getServiceUrl,
 	homelabIntro,
 	homelabPractices,
 	services,
 } from "../data/homelab";
-
-const groups = [
-	{
-		access: "public",
-		title: "On the internet",
-		note: "Each on its own subdomain, behind Caddy.",
-	},
-	{
-		access: "tailscale",
-		title: "Tailscale only",
-		note: "Tools that control the server or hold my documents, so only my own devices can reach them.",
-	},
-] as const;
 ---
 
 <Layout
@@ -43,43 +29,6 @@ const groups = [
 				))}
 			</ul>
 		</Section>
-
-		{groups.map(({ access, title, note }) => (
-			<Section title={title} description={note}>
-				<ul class="services">
-					{services
-						.filter((service) => service.access === access)
-						.map((service) => {
-							const url = getServiceUrl(service);
-							return (
-								<li
-									id={`service-${service.id}`}
-									class="service-card"
-								>
-									<div class="service-head">
-										<h3>{service.name}</h3>
-										<span class="service-role">
-											{service.role}
-										</span>
-									</div>
-									<p>{service.description}</p>
-									{url && service.browsable !== false ? (
-										<a class="service-link" href={url}>
-											{new URL(url).host} ↗
-										</a>
-									) : (
-										<span class="service-note">
-											{url
-												? `${new URL(url).host} · sync only`
-												: "Tailscale"}
-										</span>
-									)}
-								</li>
-							);
-						})}
-				</ul>
-			</Section>
-		))}
 
 		<Section
 			title="Off the server"
@@ -180,6 +129,20 @@ const groups = [
 		padding-top: 0.9rem;
 		font-size: 0.88rem;
 		font-weight: 600;
+	}
+
+	.service-links {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0.3rem 1rem;
+		margin-top: auto;
+		padding-top: 0.9rem;
+	}
+
+	.service-links > * {
+		margin-top: 0;
+		padding-top: 0;
 	}
 
 	.service-link {

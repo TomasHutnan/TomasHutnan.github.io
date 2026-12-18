@@ -56,7 +56,7 @@ const PAGES: PageEntry[] = [
 		detail: "Self-hosted services and how they fit together",
 		href: "/homelab/",
 		keywords:
-			"self hosted server docker caddy services hetzner tailscale forgejo git seafile drive searxng vaultwarden bitwarden xandikos caldav carddav paperless dockge glances obsidian restic backups cloudflare r2",
+			"self hosted server docker caddy services hetzner tailscale forgejo git seafile drive searxng vaultwarden bitwarden xandikos caldav carddav paperless goaccess statistics authelia sso single sign-on passkeys obsidian restic backups cloudflare r2 git sops renovate infrastructure as code",
 		source: "src/pages/homelab.astro",
 	},
 	{
